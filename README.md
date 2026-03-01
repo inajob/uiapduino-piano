@@ -1,6 +1,6 @@
 # uiapduino-piano
 
-[UIAPduino CH32V003 Pro Micro v1.4](https://www.uiap.jp/uiapduino/pro-micro/ch32v003/v1dot4) を使用した、最大3音の同時発音（和音）が可能な簡易電子ピアノプロジェクトです。
+[UIAPduino Pro Micro CH32V003 v1.4](https://www.uiap.jp/uiapduino/pro-micro/ch32v003/v1dot4) を使用した、最大3音の同時発音（和音）が可能な簡易電子ピアノプロジェクトです。
 
 [![Demonstration Video](https://img.youtube.com/vi/O8TE0JtaixU/0.jpg)](https://www.youtube.com/shorts/O8TE0JtaixU)
 *(クリックして演奏動画を再生)*
