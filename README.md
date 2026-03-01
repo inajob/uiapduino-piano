@@ -45,15 +45,18 @@ cd uiapduino-piano
 ```
 
 ### 3. ビルドと書き込み
-UIAPduino を WCH-LinkE 等のデバッガで接続し、以下のコマンドを実行します。
+UIAPduino を PC に接続し（USB または WCH-LinkE 等のデバッガ）、以下のコマンドを実行します。
 
 ```bash
 # ビルド
 pio run -e piano
 
 # 書き込み
+# USB 経由で書き込む場合 (minichlink 等を利用)
 pio run -e piano -t upload
 ```
+
+※ UIAPduino は USB 経由での書き込みに対応しているため、デバッガ（WCH-LinkE）の使用はオプションです。詳細な書き込み方法については UIAPduino のマニュアルを参照してください。
 
 ## プロジェクト構造
 
