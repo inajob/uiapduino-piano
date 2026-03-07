@@ -120,14 +120,15 @@ int main()
   // Setup GPIO
   funGpioInitAll();
 
-        if (FLASH->STATR & (1<<14)) NVIC_SystemReset();
-        FLASH->KEYR = FLASH_KEY1;
-        FLASH->KEYR = FLASH_KEY2;
-        FLASH->BOOT_MODEKEYR = FLASH_KEY1;
-        FLASH->BOOT_MODEKEYR = FLASH_KEY2;
-        FLASH->STATR |= (1<<14);
-        FLASH->CTLR = CR_LOCK_Set;
-        funPinMode( PD4, GPIO_CFGLR_OUT_10Mhz_PP );
+  // シームレススイッチ
+  if (FLASH->STATR & (1<<14)) NVIC_SystemReset();
+  FLASH->KEYR = FLASH_KEY1;
+  FLASH->KEYR = FLASH_KEY2;
+  FLASH->BOOT_MODEKEYR = FLASH_KEY1;
+  FLASH->BOOT_MODEKEYR = FLASH_KEY2;
+  FLASH->STATR |= (1<<14);
+  FLASH->CTLR = CR_LOCK_Set;
+  funPinMode( PD4, GPIO_CFGLR_OUT_10Mhz_PP );
 
   funPinMode(PC1, GPIO_CNF_IN_PUPD); funDigitalWrite(PC1, 1);
   funPinMode(PC2, GPIO_CNF_IN_PUPD); funDigitalWrite(PC2, 1);
