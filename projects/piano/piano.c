@@ -119,6 +119,16 @@ int main()
 
 	// Setup GPIO
 	funGpioInitAll();
+
+        if (FLASH->STATR & (1<<14)) NVIC_SystemReset();
+        FLASH->KEYR = FLASH_KEY1;
+        FLASH->KEYR = FLASH_KEY2;
+        FLASH->BOOT_MODEKEYR = FLASH_KEY1;
+        FLASH->BOOT_MODEKEYR = FLASH_KEY2;
+        FLASH->STATR |= (1<<14);
+        FLASH->CTLR = CR_LOCK_Set;
+        funPinMode( PD4, GPIO_CFGLR_OUT_10Mhz_PP );
+
 	funPinMode(PC1, GPIO_CNF_IN_PUPD); funDigitalWrite(PC1, 1);
 	funPinMode(PC2, GPIO_CNF_IN_PUPD); funDigitalWrite(PC2, 1);
 	funPinMode(PD0, GPIO_CNF_IN_PUPD); funDigitalWrite(PD0, 1);
@@ -134,14 +144,14 @@ int main()
 		int tone_idx = 0;
 
 		// Check buttons and fill active_tones (up to 3 voices)
-		if (!funDigitalRead(PC1)) if(tone_idx < 3) active_tones[tone_idx++] = tones[0]; // Do
-		if (!funDigitalRead(PC2)) if(tone_idx < 3) active_tones[tone_idx++] = tones[1]; // Re
-		if (!funDigitalRead(PD0)) if(tone_idx < 3) active_tones[tone_idx++] = tones[2]; // Mi
-		if (!funDigitalRead(PC6)) if(tone_idx < 3) active_tones[tone_idx++] = tones[3]; // Fa
-		if (!funDigitalRead(PC7)) if(tone_idx < 3) active_tones[tone_idx++] = tones[4]; // So
-		if (!funDigitalRead(PC5)) if(tone_idx < 3) active_tones[tone_idx++] = tones[5]; // La
-		if (!funDigitalRead(PA2)) if(tone_idx < 3) active_tones[tone_idx++] = tones[6]; // Si
-		if (!funDigitalRead(PA1)) if(tone_idx < 3) active_tones[tone_idx++] = tones[0] << 1; // High Do
+		if (!funDigitalRead(PD0)) if(tone_idx < 3) active_tones[tone_idx++] = tones[2]; // Do 
+		if (!funDigitalRead(PC6)) if(tone_idx < 3) active_tones[tone_idx++] = tones[3]; // Re
+		if (!funDigitalRead(PC7)) if(tone_idx < 3) active_tones[tone_idx++] = tones[4]; // Mi
+		if (!funDigitalRead(PC5)) if(tone_idx < 3) active_tones[tone_idx++] = tones[5]; // Fa
+		if (!funDigitalRead(PA2)) if(tone_idx < 3) active_tones[tone_idx++] = tones[6]; // So
+		if (!funDigitalRead(PA1)) if(tone_idx < 3) active_tones[tone_idx++] = tones[0] << 1; // High Ra
+		if (!funDigitalRead(PC1)) if(tone_idx < 3) active_tones[tone_idx++] = tones[1] << 1; // Si
+		if (!funDigitalRead(PC2)) if(tone_idx < 3) active_tones[tone_idx++] = tones[2] << 1; // Do
 
 		delta  = active_tones[0];
 		delta2 = active_tones[1];
